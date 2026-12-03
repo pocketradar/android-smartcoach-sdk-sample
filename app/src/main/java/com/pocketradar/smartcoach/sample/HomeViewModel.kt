@@ -85,6 +85,9 @@ class HomeViewModel : ViewModel() {
         runSetting(Setting.Sensitivity(sensitivity)) { SmartCoach.setSensitivity(sensitivity) }
     }
 
+    fun setPrivacyMode(enabled: Boolean) =
+        runSetting(Setting.PrivacyMode(enabled)) { SmartCoach.setPrivacyMode(enabled) }
+
     fun dismissError() {
         _error.value = null
     }
@@ -139,6 +142,7 @@ class HomeViewModel : ViewModel() {
         data class Units(val unit: RadarMeasurementUnit) : Setting
         data class SpeedRange(val range: RadarSpeedRange) : Setting
         data class Sensitivity(val sensitivity: RadarSensitivity) : Setting
+        data class PrivacyMode(val enabled: Boolean) : Setting
     }
 
     data class SettingStatus(val setting: Setting, val result: Result) {

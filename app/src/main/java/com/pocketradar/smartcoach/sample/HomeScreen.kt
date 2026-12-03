@@ -22,6 +22,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -238,6 +239,8 @@ private fun RadarSettings(radar: SmartCoachRadar, status: SettingStatus?, viewMo
     var low by rememberSaveable { mutableIntStateOf(RadarSpeedRange.minimumMPH) }
     var high by rememberSaveable { mutableIntStateOf(RadarSpeedRange.maximumMPH) }
     var sensitivity by rememberSaveable { mutableIntStateOf(RadarSensitivity.default.level) }
+    // The radar doesn't report privacy mode, so the switch shows the last value sent.
+    var privacy by rememberSaveable { mutableStateOf(false) }
     val sc2 = radar.deviceType == DeviceType.smartCoach2
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -278,6 +281,25 @@ private fun RadarSettings(radar: SmartCoachRadar, status: SettingStatus?, viewMo
             )
         }
 
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.settings_privacy_mode), modifier = Modifier.weight(1f))
+            Switch(
+                checked = privacy,
+                onCheckedChange = {
+                    privacy = it
+                    viewModel.setPrivacyMode(it)
+                },
+                enabled = sc2,
+            )
+        }
+        if (!sc2) {
+            Text(
+                stringResource(R.string.settings_privacy_mode_sc1),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
         status?.let {
             Text(settingStatusText(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -290,6 +312,10 @@ private fun settingStatusText(status: SettingStatus): String {
         is Setting.Units -> stringResource(R.string.setting_units, setting.unit.name)
         is Setting.SpeedRange -> stringResource(R.string.setting_range, setting.range.toString())
         is Setting.Sensitivity -> stringResource(R.string.setting_sensitivity, setting.sensitivity.toString())
+        is Setting.PrivacyMode -> stringResource(
+            R.string.setting_privacy_mode,
+            stringResource(if (setting.enabled) R.string.setting_on else R.string.setting_off),
+        )
     }
     return when (status.result) {
         SettingStatus.Result.Waiting -> stringResource(R.string.setting_waiting, label)

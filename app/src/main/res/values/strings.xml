@@ -49,9 +49,14 @@
     <string name="settings_sensitivity">Sensitivity: %1$d/%2$d</string>
     <string name="settings_apply_sensitivity">Apply sensitivity</string>
     <string name="settings_sensitivity_sc2">Not supported on SmartCoach 2 (featureNotSupported)</string>
+    <string name="settings_privacy_mode">Privacy mode (hide speeds on the radar)</string>
+    <string name="settings_privacy_mode_sc1">Not supported on SmartCoach 1 (featureNotSupported)</string>
     <string name="setting_units">Units → %1$s</string>
     <string name="setting_range">Speed range → %1$s</string>
     <string name="setting_sensitivity">Sensitivity → %1$s</string>
+    <string name="setting_privacy_mode">Privacy mode → %1$s</string>
+    <string name="setting_on">on</string>
+    <string name="setting_off">off</string>
     <string name="setting_waiting">%1$s: waiting for radar…</string>
     <string name="setting_acknowledged">%1$s: acknowledged</string>
     <string name="setting_failed">%1$s: failed</string>
