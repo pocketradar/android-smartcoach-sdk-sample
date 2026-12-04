@@ -239,8 +239,6 @@ private fun RadarSettings(radar: SmartCoachRadar, status: SettingStatus?, viewMo
     var low by rememberSaveable { mutableIntStateOf(RadarSpeedRange.minimumMPH) }
     var high by rememberSaveable { mutableIntStateOf(RadarSpeedRange.maximumMPH) }
     var sensitivity by rememberSaveable { mutableIntStateOf(RadarSensitivity.default.level) }
-    // The radar doesn't report privacy mode, so the switch shows the last value sent.
-    var privacy by rememberSaveable { mutableStateOf(false) }
     val sc2 = radar.deviceType == DeviceType.smartCoach2
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -283,16 +281,15 @@ private fun RadarSettings(radar: SmartCoachRadar, status: SettingStatus?, viewMo
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.settings_privacy_mode), modifier = Modifier.weight(1f))
+            // The switch follows the radar: it flips once the radar accepts the change, and
+            // turns off by itself after a reconnect.
             Switch(
-                checked = privacy,
-                onCheckedChange = {
-                    privacy = it
-                    viewModel.setPrivacyMode(it)
-                },
-                enabled = sc2,
+                checked = radar.isPrivacyModeEnabled,
+                onCheckedChange = { viewModel.setPrivacyMode(it) },
+                enabled = radar.supportsPrivacyMode,
             )
         }
-        if (!sc2) {
+        if (!radar.supportsPrivacyMode) {
             Text(
                 stringResource(R.string.settings_privacy_mode_sc1),
                 style = MaterialTheme.typography.bodySmall,
